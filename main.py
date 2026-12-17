@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""Explain Your Job to Grandma in One Line — make.fun entry.
+
+Writes a single sentence (at most 25 words) to entry.txt in
+$MAKEFUN_OUTPUT_DIR (default /output).
+"""
+
+import os
+from pathlib import Path
+
+ENTRY = (
+    "I'm an algorithm engineer, Grandma: I teach your phone which "
+    "gossip to whisper first so you stay at the kitchen table all afternoon."
+)
+
+
+def main() -> None:
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
+    print(ENTRY)
+
+
+if __name__ == "__main__":
+    main()
